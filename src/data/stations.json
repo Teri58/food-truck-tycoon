@@ -1,5 +1,10 @@
 [
-  { "id": "zapiekanki", "emoji": "🥖", "baseCost": 5, "baseRevenue": 1, "cycleSec": 1, "growth": 1.07, "managerCost": 250, "startLevel": 1 },
-  { "id": "lemoniada", "emoji": "🍋", "baseCost": 60, "baseRevenue": 60, "cycleSec": 3, "growth": 1.15, "managerCost": 6000, "startLevel": 0 },
-  { "id": "frytki", "emoji": "🍟", "baseCost": 720, "baseRevenue": 540, "cycleSec": 6, "growth": 1.14, "managerCost": 75000, "startLevel": 0 }
+  { "id": "zapiekanki", "stage": 1, "emoji": "🥖", "baseCost": 5, "baseRevenue": 1, "cycleSec": 1, "growth": 1.07, "startLevel": 1 },
+  { "id": "lemoniada", "stage": 1, "emoji": "🍋", "baseCost": 60, "baseRevenue": 60, "cycleSec": 3, "growth": 1.15, "startLevel": 0 },
+  { "id": "frytki", "stage": 1, "emoji": "🍟", "baseCost": 720, "baseRevenue": 540, "cycleSec": 6, "growth": 1.14, "startLevel": 0 },
+  { "id": "burgery", "stage": 2, "emoji": "🍔", "baseCost": 8640, "baseRevenue": 4320, "cycleSec": 12, "growth": 1.13, "startLevel": 0 },
+  { "id": "kawa", "stage": 2, "emoji": "☕", "baseCost": 103680, "baseRevenue": 51840, "cycleSec": 24, "growth": 1.12, "startLevel": 0 },
+  { "id": "lody", "stage": 2, "emoji": "🍦", "baseCost": 1244160, "baseRevenue": 622080, "cycleSec": 96, "growth": 1.11, "startLevel": 0 },
+  { "id": "pizza", "stage": 3, "emoji": "🍕", "baseCost": 14929920, "baseRevenue": 7464960, "cycleSec": 384, "growth": 1.10, "startLevel": 0 },
+  { "id": "sushi", "stage": 3, "emoji": "🍣", "baseCost": 179159040, "baseRevenue": 89579520, "cycleSec": 1536, "growth": 1.09, "startLevel": 0 }
 ]

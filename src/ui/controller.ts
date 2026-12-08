@@ -1,6 +1,6 @@
 // Łączy czystą logikę (src/core) z przeglądarką: pętla klatek, autozapis, czas offline.
 import {
-  applyElapsedTime, buyLevels, CONFIG, createState, deserialize, hireManager, markSeen,
+  applyElapsedTime, buyLevels, expandBusiness, CONFIG, createState, deserialize, hireManager, markSeen,
   serialize, tapStation, tick, type BuyMode, type GameState, type OfflineResult,
 } from '../core';
 import type { SaveStorage } from '../services/storage';
@@ -97,6 +97,11 @@ export class GameController {
 
   hire(id: string) {
     if (hireManager(this.state, id)) this.save();
+    this.emit();
+  }
+
+  expand() {
+    if (expandBusiness(this.state)) this.save();
     this.emit();
   }
 

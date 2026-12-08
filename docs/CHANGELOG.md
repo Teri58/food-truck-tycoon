@@ -1,5 +1,16 @@
 # Dziennik zmian
 
+## Etap 2 – Pełna pętla idle (2026-12-08)
+- 8 stanowisk w 3 etapach biznesu: Food truck (Zapiekanki, Lemoniada, Frytki), Bistro (Burgery, Kawa, Lody), Restauracja (Pizza, Sushi).
+- Etapy otwiera się przyciskiem, gdy wartość firmy (suma zarobków) dojdzie do progu; scena u góry zmienia lokal i kolor tła.
+- Kamienie milowe: na poz. 25, 50, 100, 200, 300, 400 cykl skraca się o połowę (src/data/config.json).
+- Menedżerowie w src/data/managers.json: imię, portret (tymczasowo emoji), opis; osobny ekran „Menedżerowie”.
+- Liczby: 9 999, potem 15 tys. / 2,3 mln / 4,1 mld, potem aa, ab… (po angielsku K/M/B). Do 9 999 pełna liczba zamiast „1,5 tys.” – czytelniej przy małych kwotach.
+- Zapis w wersji 2 z migracją z wersji 1 (postęp z Etapu 1 zostaje).
+- Menu testowe: gotówka do 1 aa, prędkość czasu do x1000.
+- **Strojenie względem GDD:** przy progach z GDD (bistro 1 mln, restauracja 1 mld) symulator pokazał bistro po 7 min zamiast ok. 1 h. Ustawione progi: bistro 100 mln (symulator: 64 min), restauracja 10 mld (ok. 3 h ciągłej gry). Czeka na akceptację właściciela.
+- Testy: 39 Vitest (m.in. kamienie milowe, etapy, migracja zapisu, formatowanie, dane i tłumaczenia, cel „bistro po ok. 1 h”), 5 Playwright (m.in. droga truck → restauracja).
+
 ## Etap 1 – Rdzeń ekonomii (2026-12-08)
 - src/core: stan gry, jeden zegar `tick`, koszty wykładnicze, kupowanie x1/x10/x100/MAX, menedżerowie (podstawowo), zarobki offline (limit 2 h, odporne na cofanie zegara), zapis z numerem wersji i migracjami.
 - 3 stanowiska z src/data/stations.json (Zapiekanki, Lemoniada, Frytki), ustawienia w src/data/config.json.

@@ -115,3 +115,43 @@ describe('tick', () => {
     expect(hireManager(s, 'zapiekanki')).toBe(false);
   });
 });
+
+describe('kamienie milowe', () => {
+  it('cykl skraca się o połowę na poziomach 25, 50, 100…', async () => {
+    const { cycleTime, nextMilestone } = await import('../src/core');
+    expect(cycleTime(lem, 24)).toBe(3);
+    expect(cycleTime(lem, 25)).toBe(1.5);
+    expect(cycleTime(lem, 50)).toBe(0.75);
+    expect(cycleTime(lem, 400)).toBeCloseTo(3 / 64);
+    expect(nextMilestone(24)).toBe(25);
+    expect(nextMilestone(25)).toBe(50);
+    expect(nextMilestone(400)).toBeNull();
+  });
+});
+
+describe('etapy biznesu', () => {
+  it('stanowiska bistra są niedostępne w food trucku', async () => {
+    const { expandBusiness, canExpand } = await import('../src/core');
+    const s = createState(0);
+    s.cash = 1e12;
+    expect(buyLevels(s, 'burgery', 1)).toBe(0);
+    expect(canExpand(s)).toBe(false);
+    s.totalEarned = 1e8;
+    expect(expandBusiness(s)).toBe(true);
+    expect(s.stage).toBe(2);
+    expect(buyLevels(s, 'burgery', 1)).toBe(1);
+    expect(buyLevels(s, 'pizza', 1)).toBe(0);
+  });
+
+  it('nie da się otworzyć restauracji bez wartości firmy, ani przejść dalej niż etap 3', async () => {
+    const { expandBusiness } = await import('../src/core');
+    const s = createState(0);
+    s.totalEarned = 1e8;
+    expandBusiness(s);
+    expect(expandBusiness(s)).toBe(false);
+    s.totalEarned = 1e20;
+    expect(expandBusiness(s)).toBe(true);
+    expect(s.stage).toBe(3);
+    expect(expandBusiness(s)).toBe(false);
+  });
+});

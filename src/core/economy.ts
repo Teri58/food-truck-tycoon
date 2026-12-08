@@ -1,4 +1,4 @@
-import type { StationDef } from './data';
+import { CONFIG, type StationDef } from './data';
 
 /** Koszt przejścia z poziomu n na n+1: baseCost * growth^n */
 export function levelCost(def: StationDef, level: number): number {
@@ -24,9 +24,19 @@ export function maxAffordable(def: StationDef, level: number, cash: number): num
   return n;
 }
 
-/** Czas cyklu w sekundach. Kamienie milowe (krótszy cykl) dojdą w Etapie 2. */
-export function cycleTime(def: StationDef, _level: number): number {
-  return def.cycleSec;
+/** Ile kamieni milowych stanowisko już osiągnęło. */
+export function milestonesReached(level: number): number {
+  return CONFIG.milestones.filter((m) => level >= m).length;
+}
+
+/** Następny kamień milowy (poziom) albo null, jeśli wszystkie zdobyte. */
+export function nextMilestone(level: number): number | null {
+  return CONFIG.milestones.find((m) => level < m) ?? null;
+}
+
+/** Czas cyklu w sekundach: każdy kamień milowy skraca go o połowę. */
+export function cycleTime(def: StationDef, level: number): number {
+  return def.cycleSec / Math.pow(2, milestonesReached(level));
 }
 
 /** Przychód z jednego cyklu: przychod_baz * n (mnożniki dojdą w kolejnych etapach). */

@@ -1,3 +1,4 @@
+import { formatDuration, formatNumber } from '../core/format';
 import pl from './pl.json';
 import en from './en.json';
 
@@ -36,4 +37,31 @@ export function t(key: TextKey, params: Record<string, string | number> = {}): s
 /** Nazwa stanowiska z pliku tłumaczeń (klucz station.<id>). */
 export function stationName(id: string): string {
   return t(`station.${id}` as TextKey);
+}
+
+export function managerName(id: string): string {
+  return t(`manager.${id}.name` as TextKey);
+}
+
+export function managerBio(id: string): string {
+  return t(`manager.${id}.bio` as TextKey);
+}
+
+export function stageName(id: string): string {
+  return t(`stage.${id}` as TextKey);
+}
+
+/** Liczba dla gracza w bieżącym języku: 2,3 mln / 2.3M, potem aa, ab… */
+export function fmt(value: number): string {
+  return formatNumber(value, {
+    decimal: t('num.decimal'),
+    group: t('num.group') === ' ' ? ' ' : t('num.group'),
+    suffixes: [t('num.thousand'), t('num.million'), t('num.billion')],
+    spaceBeforeSuffix: current === 'pl',
+  });
+}
+
+/** Czas dla gracza w bieżącym języku. */
+export function fmtTime(sec: number): string {
+  return formatDuration(sec, t('num.decimal'));
 }

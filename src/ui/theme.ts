@@ -9,6 +9,8 @@ export const theme = {
     text: '#ffffff',
     textMuted: '#c9cbe0',
   },
+  /** Kolor nieba (tła sceny) dla etapów biznesu 1–3 */
+  stageBackground: ['#2b2d42', '#264653', '#3a2e4f'],
   outlineWidth: 3,
 } as const;
 

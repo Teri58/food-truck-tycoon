@@ -12,8 +12,10 @@ export interface StationState {
 
 export interface GameState {
   cash: number;
-  /** Suma zarobków od początku (później: od ostatniej franczyzy) */
+  /** Suma zarobków od początku (później: od ostatniej franczyzy) = wartość firmy */
   totalEarned: number;
+  /** Etap biznesu: 1 food truck, 2 bistro, 3 restauracja */
+  stage: number;
   stations: StationState[];
   /** Łączny czas gry w sekundach (także offline) */
   playTimeSec: number;
@@ -25,6 +27,7 @@ export function createState(nowMs: number): GameState {
   return {
     cash: CONFIG.startCash,
     totalEarned: 0,
+    stage: 1,
     stations: STATIONS.map((def) => ({
       id: def.id,
       level: def.startLevel,

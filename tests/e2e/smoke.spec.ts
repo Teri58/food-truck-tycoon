@@ -14,9 +14,9 @@ test('gra startuje: scena, gotówka, język', async ({ page }) => {
   await expect(page.locator('#game canvas')).toBeVisible();
   await expect(page.getByTestId('cash')).toBeVisible();
   await page.getByRole('button', { name: 'EN', exact: true }).click();
-  await expect(page.getByTestId('ui-bar')).toContainText('Stage 1');
+  await expect(page.getByTestId('ui-bar')).toContainText('Stage 2');
   await page.getByRole('button', { name: 'PL', exact: true }).click();
-  await expect(page.getByTestId('ui-bar')).toContainText('Etap 1');
+  await expect(page.getByTestId('ui-bar')).toContainText('Etap 2');
   expect(errors).toEqual([]);
 });
 
@@ -45,7 +45,7 @@ test('zarobki offline: okno powitalne po powrocie', async ({ page }) => {
     state.stations[0].hasManager = true;
     state.stations[0].running = true;
     state.lastSeenMs = Date.now() - 3600_000;
-    localStorage.setItem('food-truck-tycoon.save', JSON.stringify({ version: 1, state }));
+    localStorage.setItem('food-truck-tycoon.save', JSON.stringify({ version: 2, state }));
     (window as any).__ctrl.save = () => {}; // nie nadpisuj przy wyjściu
   });
   await page.reload();
@@ -60,6 +60,39 @@ test('menu testowe: dodaj gotówkę', async ({ page }) => {
   await page.goto('/?dev');
   const menu = page.getByTestId('dev-menu');
   await expect(menu).toBeVisible();
-  await menu.getByRole('button', { name: /1\s000\s000$/ }).click();
+  await menu.getByTestId('dev-cash-1000000').click();
   await expect.poll(() => cash(page)).toBeGreaterThan(999_999);
+});
+
+test('droga od food trucka do restauracji (menu testowe)', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/?dev');
+  const menu = page.getByTestId('dev-menu');
+  await menu.getByTestId('dev-cash-1000000000').click();
+  await menu.getByRole('button', { name: /Zamknij/ }).click();
+
+  // Bistro
+  await expect(page.getByTestId('station-burgery')).toHaveCount(0);
+  const card = page.getByTestId('stage-card');
+  await expect(card).toContainText('Bistro');
+  await card.getByRole('button', { name: /Otwórz/ }).click();
+  await expect(page.getByTestId('station-burgery')).toBeVisible();
+  await expect(page.getByTestId('cash')).toContainText('mld');
+
+  // Restauracja
+  await page.goto('/?dev');
+  await page.getByTestId('dev-menu').getByTestId('dev-cash-1000000000000').click();
+  await page.getByTestId('dev-menu').getByRole('button', { name: /Zamknij/ }).click();
+  await page.getByTestId('stage-card').getByRole('button', { name: /Otwórz/ }).click();
+  await expect(page.getByTestId('station-sushi')).toBeVisible();
+  await expect(page.getByText('Masz już restaurację')).toBeVisible();
+
+  // Menedżer z ekranu menedżerów
+  await page.getByTestId('station-sushi').locator('.btn.buy').click();
+  await page.getByRole('button', { name: /Menedżerowie/ }).click();
+  const kenji = page.getByTestId('manager-kenji');
+  await expect(kenji).toContainText('Mistrz Kenji');
+  await kenji.getByRole('button', { name: /Zatrudnij/ }).click();
+  await expect(kenji).toContainText('Zatrudniony');
+  expect(errors).toEqual([]);
 });

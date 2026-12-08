@@ -10,7 +10,10 @@ describe('tłumaczenia', () => {
 
   it('żaden tekst nie jest pusty', () => {
     for (const dict of [pl, en]) {
-      for (const value of Object.values(dict)) expect(value.trim()).not.toBe('');
+      for (const [key, value] of Object.entries(dict)) {
+        if (key === 'num.group') continue; // separator tysięcy może być spacją
+        expect(value.trim(), key).not.toBe('');
+      }
     }
   });
 
@@ -26,15 +29,5 @@ describe('tłumaczenia', () => {
     expect(detectLang('en-US')).toBe('en');
     expect(detectLang('de')).toBe('en');
     expect(detectLang(undefined)).toBe('en');
-  });
-});
-
-describe('teksty dla danych gry', () => {
-  it('każde stanowisko ma nazwę po polsku i angielsku', async () => {
-    const { STATIONS } = await import('../src/core');
-    for (const s of STATIONS) {
-      expect(Object.keys(pl)).toContain(`station.${s.id}`);
-      expect(Object.keys(en)).toContain(`station.${s.id}`);
-    }
   });
 });

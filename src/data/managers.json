@@ -1,0 +1,10 @@
+[
+  { "id": "halina", "station": "zapiekanki", "portrait": "👵", "cost": 250 },
+  { "id": "kuba", "station": "lemoniada", "portrait": "🧑", "cost": 6000 },
+  { "id": "mietek", "station": "frytki", "portrait": "👴", "cost": 75000 },
+  { "id": "tomek", "station": "burgery", "portrait": "🧔", "cost": 1000000 },
+  { "id": "ola", "station": "kawa", "portrait": "👩", "cost": 12000000 },
+  { "id": "basia", "station": "lody", "portrait": "👩‍🦳", "cost": 150000000 },
+  { "id": "marco", "station": "pizza", "portrait": "👨‍🍳", "cost": 2000000000 },
+  { "id": "kenji", "station": "sushi", "portrait": "🥷", "cost": 25000000000 }
+]

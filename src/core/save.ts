@@ -1,7 +1,7 @@
-import { STATIONS } from './data';
+import { STAGES, STATIONS } from './data';
 import { createState, type GameState } from './state';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 interface SaveFile {
   version: number;
@@ -9,7 +9,10 @@ interface SaveFile {
 }
 
 /** Migracje: klucz = wersja, z której migrujemy (v -> v+1). */
-const migrations: Record<number, (data: any) => any> = {};
+const migrations: Record<number, (data: any) => any> = {
+  // v1 -> v2: etapy biznesu (bistro, restauracja). Stare zapisy zaczynają od food trucka.
+  1: (data) => ({ ...data, stage: 1 }),
+};
 
 export function serialize(state: GameState): string {
   const file: SaveFile = { version: SAVE_VERSION, state };
@@ -46,6 +49,7 @@ function normalize(data: any, nowMs: number): GameState {
   return {
     cash: num(data.cash, fresh.cash),
     totalEarned: num(data.totalEarned, fresh.totalEarned),
+    stage: Math.min(Math.max(1, Math.floor(num(data.stage, 1))), STAGES.length),
     playTimeSec: num(data.playTimeSec, 0),
     lastSeenMs: num(data.lastSeenMs, nowMs),
     stations: STATIONS.map((def, i) => {

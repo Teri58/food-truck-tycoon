@@ -21,5 +21,9 @@ const game = new Phaser.Game({
 const ctrl = await GameController.start(localSaveStorage);
 render(<App ctrl={ctrl} />, document.getElementById('ui')!);
 
+// Scena pokazuje lokal zależnie od etapu biznesu
+game.registry.set('stage', ctrl.state.stage);
+ctrl.subscribe(() => game.registry.set('stage', ctrl.state.stage));
+
 // Ułatwienie dla testów automatycznych.
 Object.assign(window, { __game: game, __ctrl: ctrl });

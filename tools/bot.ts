@@ -1,7 +1,7 @@
 // Wirtualny gracz do symulatora balansu (używany przez tools/simulate.ts i testy).
 import {
-  STATIONS, bulkCost, buyLevels, canHireManager, createState, getStationDef, hireManager,
-  revenuePerSec, tapStation, tick, type GameState,
+  STATIONS, bulkCost, buyLevels, canExpand, canHireManager, createState, expandBusiness, getStageDef,
+  getStationDef, hireManager, isStationAvailable, managerCost, revenuePerSec, tapStation, tick, type GameState,
 } from '../src/core';
 
 export interface BotOptions {
@@ -17,7 +17,7 @@ export interface BotOptions {
 
 export interface BotEvent {
   timeSec: number;
-  kind: 'station' | 'manager' | 'snapshot';
+  kind: 'station' | 'manager' | 'stage' | 'snapshot';
   id?: string;
   text: string;
 }
@@ -28,6 +28,8 @@ export interface BotResult {
   firstManagerSec: number | null;
   managerTimes: Record<string, number>;
   stationTimes: Record<string, number>;
+  /** Kiedy otwarto etap biznesu (2 = bistro, 3 = restauracja) */
+  stageTimes: Record<number, number>;
 }
 
 export function incomePerSec(state: GameState): number {
@@ -39,6 +41,7 @@ function bestUpgrade(state: GameState): { id: string; cost: number } | null {
   const income = Math.max(incomePerSec(state), 0.1);
   let best: { id: string; cost: number; payback: number } | null = null;
   for (const st of state.stations) {
+    if (!isStationAvailable(state, st.id)) continue;
     const def = getStationDef(st.id);
     const cost = bulkCost(def, st.level, 1);
     const gain = revenuePerSec(def, st.level + 1) - revenuePerSec(def, st.level);
@@ -56,6 +59,7 @@ export function runBot(opts: BotOptions): BotResult {
   const events: BotEvent[] = [];
   const managerTimes: Record<string, number> = {};
   const stationTimes: Record<string, number> = {};
+  const stageTimes: Record<number, number> = {};
   const idleFor: Record<string, number> = {};
   let nextDecision = 0;
   let nextSnapshot = 60;
@@ -75,11 +79,16 @@ export function runBot(opts: BotOptions): BotResult {
 
     if (t >= nextDecision) {
       nextDecision += decideEvery;
-      for (let guard = 0; guard < 1000; guard++) {
+      if (canExpand(state)) {
+        expandBusiness(state);
+        stageTimes[state.stage] = t;
+        events.push({ timeSec: t, kind: 'stage', text: `=== nowy etap: ${getStageDef(state.stage)?.id} ===` });
+      }
+      for (let guard = 0; guard < 20000; guard++) {
         // Cel oszczędzania: najtańszy menedżer, jeśli uzbieramy go w minutę; inaczej najlepsze ulepszenie
         const managers = state.stations
           .filter((st) => st.level > 0 && !st.hasManager)
-          .map((st) => ({ id: st.id, cost: getStationDef(st.id).managerCost }))
+          .map((st) => ({ id: st.id, cost: managerCost(st.id) }))
           .sort((a, b) => a.cost - b.cost);
         const cheapestManager = managers[0];
         if (cheapestManager && cheapestManager.cost <= Math.max(incomePerSec(state), 1) * 60) {
@@ -106,14 +115,14 @@ export function runBot(opts: BotOptions): BotResult {
     tick(state, dt);
 
     if (t >= nextSnapshot) {
-      nextSnapshot += nextSnapshot < 600 ? 60 : 600;
+      nextSnapshot += nextSnapshot < 600 ? 60 : nextSnapshot < 7200 ? 600 : 3600;
       const levels = state.stations.map((s) => `${s.id} ${s.level}`).join(', ');
       events.push({ timeSec: t, kind: 'snapshot', text: `${Math.round(incomePerSec(state))}/s | ${levels}` });
     }
   }
 
   const firstManagerSec = Object.values(managerTimes).length ? Math.min(...Object.values(managerTimes)) : null;
-  return { state, events, firstManagerSec, managerTimes, stationTimes };
+  return { state, events, firstManagerSec, managerTimes, stationTimes, stageTimes };
 }
 
 export const STATION_IDS = STATIONS.map((s) => s.id);

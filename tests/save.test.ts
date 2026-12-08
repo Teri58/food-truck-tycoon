@@ -67,3 +67,14 @@ describe('zarobki offline', () => {
     expect(applyElapsedTime(s, 1_060_000).earned).toBe(60); // minęła prawdziwa minuta
   });
 });
+
+describe('migracje zapisu', () => {
+  it('zapis z wersji 1 (Etap 1) wczytuje się jako food truck', () => {
+    const v1 = JSON.stringify({ version: 1, state: { cash: 500, totalEarned: 900, stations: [{ id: 'lemoniada', level: 3 }] } });
+    const loaded = deserialize(v1, 0)!;
+    expect(loaded.stage).toBe(1);
+    expect(loaded.cash).toBe(500);
+    expect(getStation(loaded, 'lemoniada').level).toBe(3);
+    expect(getStation(loaded, 'sushi').level).toBe(0);
+  });
+});

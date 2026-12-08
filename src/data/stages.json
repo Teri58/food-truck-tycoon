@@ -1,0 +1,5 @@
+[
+  { "id": "truck", "stage": 1, "emoji": "🚚", "unlockValue": 0 },
+  { "id": "bistro", "stage": 2, "emoji": "🏪", "unlockValue": 100000000 },
+  { "id": "restaurant", "stage": 3, "emoji": "🏛️", "unlockValue": 10000000000 }
+]

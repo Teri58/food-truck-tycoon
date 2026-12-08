@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { runBot } from '../tools/bot';
 
-// Cele balansu z docs/GDD.md (sekcja Ekonomia). Kolejne cele dojdą w Etapach 2–3.
+// Cele balansu z docs/GDD.md (sekcja Ekonomia). Cele franczyzy dojdą w Etapie 3.
 describe('balans (symulator)', () => {
   it('pierwszy menedżer w ciągu 2 minut', () => {
     const r = runBot({ durationSec: 180 });
@@ -14,8 +14,15 @@ describe('balans (symulator)', () => {
     expect(r.firstManagerSec!).toBeLessThan(120);
   });
 
-  it('wszystkie 3 stanowiska kupione w ciągu 10 minut', () => {
-    const r = runBot({ durationSec: 600 });
-    expect(Object.keys(r.stationTimes)).toHaveLength(3);
+  it('bistro po ok. 1 godzinie aktywnej gry (45–75 min)', () => {
+    const r = runBot({ durationSec: 80 * 60, dt: 0.25 });
+    expect(r.stageTimes[2]).toBeGreaterThan(45 * 60);
+    expect(r.stageTimes[2]).toBeLessThan(75 * 60);
+  });
+
+  it('da się dojść do restauracji i kupić wszystkie 8 stanowisk', () => {
+    const r = runBot({ durationSec: 6 * 3600, dt: 1 });
+    expect(r.stageTimes[3]).toBeDefined();
+    expect(Object.keys(r.stationTimes)).toHaveLength(8);
   });
 });
