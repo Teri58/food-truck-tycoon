@@ -1,8 +1,10 @@
 import Phaser from 'phaser';
 import { render } from 'preact';
-import { BootScene } from './scene/BootScene';
+import { MainScene } from './scene/MainScene';
 import { App } from './ui/App';
+import { GameController } from './ui/controller';
 import { detectLang, setLang } from './i18n';
+import { localSaveStorage } from './services/storage';
 import { theme } from './ui/theme';
 
 setLang(detectLang(navigator.language));
@@ -12,16 +14,12 @@ const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   backgroundColor: theme.colors.background,
-  scale: {
-    mode: Phaser.Scale.FIT,
-    autoCenter: Phaser.Scale.CENTER_BOTH,
-    width: 720,
-    height: 1280,
-  },
-  scene: [BootScene],
+  scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
+  scene: [MainScene],
 });
 
-render(<App />, document.getElementById('ui')!);
+const ctrl = await GameController.start(localSaveStorage);
+render(<App ctrl={ctrl} />, document.getElementById('ui')!);
 
-// Ułatwienie dla testów automatycznych i trybu deweloperskiego.
-(window as unknown as { __game: Phaser.Game }).__game = game;
+// Ułatwienie dla testów automatycznych.
+Object.assign(window, { __game: game, __ctrl: ctrl });

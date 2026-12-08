@@ -25,9 +25,12 @@ Pełna specyfikacja: docs/GDD.md. W razie sprzeczności wygrywa GDD.
 - src/main.tsx – start: Phaser (#game) pod spodem, Preact (#ui) na wierzchu
 - src/core/ – logika gry (czysty TS); src/scene/ – sceny Phasera; src/ui/ – Preact, theme.ts, style.css
 - src/i18n/ – pl.json, en.json, funkcja t(); src/data/ – JSON z balansem; src/services/ – reklamy, zakupy, analityka
-- tests/*.test.ts – Vitest; tests/e2e/ – Playwright; tools/simulate.ts – symulator balansu
+- src/ui/controller.ts – pętla klatek, autozapis co 10 s, czas offline; src/services/storage.ts – zapis (localStorage)
+- tests/*.test.ts – Vitest; tests/e2e/ – Playwright; tools/simulate.ts + tools/bot.ts – symulator balansu (wirtualny gracz)
+- Tryb deweloperski: dodaj ?dev do adresu albo stuknij 5 razy w numer wersji na dole
 - .github/workflows/ci.yml – testy przy każdym pushu; pages.yml – publikacja na GitHub Pages z gałęzi main
 
 ## Postęp
-- Aktualny etap: 0 (czeka na akceptację właściciela)
+- Etap 0: zaakceptowany.
+- Aktualny etap: 1 (czeka na akceptację właściciela)
 - Po zakończeniu etapu zaktualizuj tę sekcję i dopisz krótkie podsumowanie do docs/CHANGELOG.md.

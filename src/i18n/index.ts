@@ -32,3 +32,8 @@ export function t(key: TextKey, params: Record<string, string | number> = {}): s
   const text = dictionaries[current][key] ?? key;
   return text.replace(/\{(\w+)\}/g, (_, name: string) => String(params[name] ?? `{${name}}`));
 }
+
+/** Nazwa stanowiska z pliku tłumaczeń (klucz station.<id>). */
+export function stationName(id: string): string {
+  return t(`station.${id}` as TextKey);
+}

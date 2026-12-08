@@ -7,7 +7,7 @@ export default defineConfig({
     baseURL: 'http://localhost:4173',
     trace: 'off',
   },
-  projects: [{ name: 'phone', use: { ...devices['Pixel 7'] } }],
+  projects: [{ name: 'phone', use: { ...devices['Pixel 7'], locale: 'pl-PL' } }],
   webServer: {
     command: 'npm run preview -- --port 4173 --strictPort',
     url: 'http://localhost:4173',

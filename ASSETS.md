@@ -3,4 +3,4 @@
 | Plik | Źródło | Licencja |
 | --- | --- | --- |
 | public/favicon.svg | Narysowane przez Claude (SVG) | Własne |
-| Truck w src/scene/BootScene.ts | Kształty rysowane kodem (Phaser) | Własne |
+| Truck w src/scene/MainScene.ts | Kształty rysowane kodem (Phaser) | Własne |

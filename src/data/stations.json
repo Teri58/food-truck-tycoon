@@ -1,0 +1,5 @@
+[
+  { "id": "zapiekanki", "emoji": "🥖", "baseCost": 5, "baseRevenue": 1, "cycleSec": 1, "growth": 1.07, "managerCost": 250, "startLevel": 1 },
+  { "id": "lemoniada", "emoji": "🍋", "baseCost": 60, "baseRevenue": 60, "cycleSec": 3, "growth": 1.15, "managerCost": 6000, "startLevel": 0 },
+  { "id": "frytki", "emoji": "🍟", "baseCost": 720, "baseRevenue": 540, "cycleSec": 6, "growth": 1.14, "managerCost": 75000, "startLevel": 0 }
+]

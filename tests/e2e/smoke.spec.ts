@@ -1,18 +1,65 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test('gra startuje: scena Phasera i pasek interfejsu', async ({ page }) => {
+function trackErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  return errors;
+}
 
+const cash = (page: Page) => page.evaluate(() => (window as any).__ctrl.state.cash as number);
+
+test('gra startuje: scena, gotówka, język', async ({ page }) => {
+  const errors = trackErrors(page);
   await page.goto('/');
   await expect(page.locator('#game canvas')).toBeVisible();
-  await expect(page.getByTestId('ui-bar')).toBeVisible();
-  await page.waitForFunction(() => (window as any).__game?.scene?.isActive('Boot'));
-
-  await page.getByRole('button', { name: 'EN' }).click();
-  await expect(page.getByTestId('ui-bar')).toContainText('Stage 0');
-  await page.getByRole('button', { name: 'PL' }).click();
-  await expect(page.getByTestId('ui-bar')).toContainText('Etap 0');
-
+  await expect(page.getByTestId('cash')).toBeVisible();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await expect(page.getByTestId('ui-bar')).toContainText('Stage 1');
+  await page.getByRole('button', { name: 'PL', exact: true }).click();
+  await expect(page.getByTestId('ui-bar')).toContainText('Etap 1');
   expect(errors).toEqual([]);
+});
+
+test('stuknięcie zarabia, zakup działa, zapis przetrwa odświeżenie', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/');
+  const start = await cash(page);
+
+  const zap = page.getByTestId('station-zapiekanki');
+  await zap.locator('.station-icon').click({ force: true }); // ikona pulsuje
+  await expect.poll(() => cash(page)).toBeGreaterThan(start);
+
+  await zap.locator('.btn.buy').click();
+  await expect(zap).toContainText('poz. 2');
+
+  await page.reload();
+  await expect(page.getByTestId('station-zapiekanki')).toContainText('poz. 2');
+  expect(errors).toEqual([]);
+});
+
+test('zarobki offline: okno powitalne po powrocie', async ({ page }) => {
+  await page.goto('/');
+  // Zapis sprzed 1 godziny z menedżerem zapiekanek
+  await page.evaluate(() => {
+    const state = (window as any).__ctrl.state;
+    state.stations[0].hasManager = true;
+    state.stations[0].running = true;
+    state.lastSeenMs = Date.now() - 3600_000;
+    localStorage.setItem('food-truck-tycoon.save', JSON.stringify({ version: 1, state }));
+    (window as any).__ctrl.save = () => {}; // nie nadpisuj przy wyjściu
+  });
+  await page.reload();
+  const dialog = page.getByTestId('offline-dialog');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('1 h');
+  await dialog.getByRole('button').click();
+  await expect(dialog).toBeHidden();
+});
+
+test('menu testowe: dodaj gotówkę', async ({ page }) => {
+  await page.goto('/?dev');
+  const menu = page.getByTestId('dev-menu');
+  await expect(menu).toBeVisible();
+  await menu.getByRole('button', { name: /1\s000\s000$/ }).click();
+  await expect.poll(() => cash(page)).toBeGreaterThan(999_999);
 });
