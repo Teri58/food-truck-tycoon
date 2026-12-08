@@ -1,5 +1,7 @@
 // Łączy czystą logikę (src/core) z przeglądarką: pętla klatek, autozapis, czas offline.
 import {
+  acceptOrder, buyUpgrade, claimAchievement, claimMission, claimOrder, declineOrder, forceOrder, forceRush,
+  franchise, refillMissions, serveRushOrder, startRush, updateDailyDish,
   applyElapsedTime, buyLevels, expandBusiness, getStation, milestonesReached, CONFIG, createState, deserialize, hireManager, markSeen,
   serialize, tapStation, tick, type BuyMode, type GameState, type OfflineResult,
 } from '../core';
@@ -24,15 +26,34 @@ export class GameController {
   private running = false;
   private saveDisabled = false;
 
+  private sinceHousekeeping = 0;
+
   private constructor(private storage: SaveStorage, state: GameState) {
     this.state = state;
   }
+
+  /** Dzisiejsza data z telefonu (dla dania dnia) */
+  private static today(): string {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  /** Rzeczy sprawdzane co jakiś czas: danie dnia, uzupełnienie misji */
+  private housekeeping() {
+    if (updateDailyDish(this.state, GameController.today())) {
+      this.events.emit({ type: 'dailyDish', station: this.state.dailyDish!.station });
+    }
+    refillMissions(this.state);
+  }
+
+  private onCoreEvent = (e: import('../core').CoreEvent) => this.events.emit(e);
 
   static async start(storage: SaveStorage): Promise<GameController> {
     const now = Date.now();
     const loaded = deserialize(await storage.load(), now);
     const ctrl = new GameController(storage, loaded ?? createState(now));
     if (loaded) ctrl.catchUp(now);
+    ctrl.housekeeping();
     ctrl.run();
     return ctrl;
   }
@@ -66,7 +87,7 @@ export class GameController {
         tick(this.state, dt * this.speed, (station, amount, manual) => {
           const prev = this.frameEarn.get(station);
           this.frameEarn.set(station, { amount: (prev?.amount ?? 0) + amount, manual: manual || !!prev?.manual });
-        });
+        }, this.onCoreEvent);
         markSeen(this.state, now);
         // Jedno zdarzenie na stanowisko na klatkę (nawet gdy cykli było wiele)
         for (const [station, e] of this.frameEarn) this.events.emit({ type: 'earn', station, ...e });
@@ -74,6 +95,11 @@ export class GameController {
       }
       this.sinceSave += dt;
       if (this.sinceSave >= CONFIG.autosaveSec) this.save();
+      this.sinceHousekeeping += dt;
+      if (this.sinceHousekeeping >= 1) {
+        this.sinceHousekeeping = 0;
+        this.housekeeping();
+      }
       this.emit();
       requestAnimationFrame(frame);
     };
@@ -132,6 +158,65 @@ export class GameController {
     this.emit();
   }
 
+  startRush() {
+    if (startRush(this.state)) this.events.emit({ type: 'rushStarted' });
+    this.emit();
+  }
+
+  serveRush(orderId: number) {
+    const amount = serveRushOrder(this.state, orderId);
+    if (amount > 0) this.events.emit({ type: 'rushOrder', orderId, amount });
+    this.emit();
+  }
+
+  acceptOrder() {
+    acceptOrder(this.state);
+    this.emit();
+  }
+
+  declineOrder() {
+    declineOrder(this.state);
+    this.emit();
+  }
+
+  private gotStars(amount: number) {
+    if (amount > 0) {
+      this.events.emit({ type: 'stars', amount });
+      this.save();
+    }
+    this.emit();
+  }
+
+  claimOrder() {
+    this.gotStars(claimOrder(this.state));
+  }
+
+  claimMission(id: number) {
+    this.gotStars(claimMission(this.state, id));
+  }
+
+  claimAchievement(id: string) {
+    this.gotStars(claimAchievement(this.state, id));
+  }
+
+  buyUpgrade(id: string) {
+    if (buyUpgrade(this.state, id)) {
+      this.events.emit({ type: 'upgrade', id });
+      this.save();
+    } else this.events.emit({ type: 'denied' });
+    this.emit();
+  }
+
+  franchise() {
+    const gain = franchise(this.state);
+    if (gain > 0) {
+      this.events.emit({ type: 'franchise', gain });
+      this.housekeeping();
+      this.save();
+    }
+    this.emit();
+  }
+
   dismissOffline() {
     this.offline = null;
     this.emit();
@@ -141,6 +226,21 @@ export class GameController {
   devAddCash(amount: number) {
     this.state.cash += amount;
     this.state.totalEarned += amount;
+    this.emit();
+  }
+
+  devAddStars(amount: number) {
+    this.state.stars += amount;
+    this.emit();
+  }
+
+  devRush() {
+    forceRush(this.state);
+    this.emit();
+  }
+
+  devOrder() {
+    forceOrder(this.state);
     this.emit();
   }
 

@@ -31,6 +31,11 @@ export function DevMenu({ ctrl, onClose }: { ctrl: GameController; onClose: () =
             </button>
           ))}
         </div>
+        <div class="row">
+          <button class="btn small" onClick={() => ctrl.devAddStars(50)}>{t('dev.stars')}</button>
+          <button class="btn small" data-testid="dev-rush" onClick={() => ctrl.devRush()}>🔥 {t('dev.rush')}</button>
+          <button class="btn small" data-testid="dev-order" onClick={() => ctrl.devOrder()}>📋 {t('dev.order')}</button>
+        </div>
         <p>{t('dev.speed')}</p>
         <div class="row">
           {[1, 10, 100, 1000].map((v) => (

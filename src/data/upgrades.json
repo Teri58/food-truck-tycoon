@@ -1,0 +1,6 @@
+[
+  { "id": "ingredients", "emoji": "🧂", "effect": "income", "value": 0.1, "baseCost": 5, "growth": 1.5, "maxLevel": 0 },
+  { "id": "longShift", "emoji": "🌙", "effect": "offlineHours", "value": 1, "baseCost": 10, "growth": 1.8, "maxLevel": 6 },
+  { "id": "fastService", "emoji": "🛎️", "effect": "rushBonus", "value": 0.5, "baseCost": 6, "growth": 1.7, "maxLevel": 5 },
+  { "id": "bigOrders", "emoji": "📦", "effect": "orderStars", "value": 1, "baseCost": 12, "growth": 2, "maxLevel": 3 }
+]

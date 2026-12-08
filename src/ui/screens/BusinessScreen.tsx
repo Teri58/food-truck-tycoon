@@ -1,10 +1,11 @@
 import { useState } from 'preact/hooks';
 import {
-  companyValue, cycleRevenue, cycleTime, getManagerForStation, getStationDef, isStationAvailable,
+  stationCycleRevenue, stationMultiplier, companyValue, cycleTime, getManagerForStation, getStationDef, isStationAvailable,
   nextMilestone, nextStage, canExpand, purchaseQuote, type BuyMode, type StationState,
 } from '../../core';
 import { fmt, fmtTime, stageName, stationName, t } from '../../i18n';
 import type { GameController } from '../controller';
+import { OrderCard } from './OrderCard';
 
 const BUY_MODES: BuyMode[] = [1, 10, 100, 'max'];
 
@@ -26,6 +27,10 @@ export function BusinessScreen({ ctrl }: { ctrl: GameController }) {
         ))}
       </div>
       <div class="list">
+        <OrderCard ctrl={ctrl} />
+        {s.dailyDish && isStationAvailable(s, s.dailyDish.station) && (
+          <div class="dish-banner">{t('ui.dailyDishBanner', { station: stationName(s.dailyDish.station) })}</div>
+        )}
         {s.stations
           .filter((st) => isStationAvailable(s, st.id))
           .map((st) => (
@@ -75,10 +80,11 @@ function StationRow({ ctrl, st, mode }: { ctrl: GameController; st: StationState
       <div class="station-body">
         <div class="station-name">
           {stationName(st.id)} <small>{t('ui.level', { level: st.level })}</small>
+          {stationMultiplier(ctrl.state, st.id) > 1 && <span class="dish-badge">🌟 x{stationMultiplier(ctrl.state, st.id)}</span>}
         </div>
         <div class="progress">
           <div class="progress-fill" style={{ width: `${(fast ? 1 : fill) * 100}%` }} />
-          <span class="progress-text">{idle ? t('ui.tap') : `+${fmt(cycleRevenue(def, st.level))} · ${fmtTime(cycle)}`}</span>
+          <span class="progress-text">{idle ? t('ui.tap') : `+${fmt(stationCycleRevenue(ctrl.state, st.id))} · ${fmtTime(cycle)}`}</span>
         </div>
         <div class="station-meta">
           {st.hasManager ? (

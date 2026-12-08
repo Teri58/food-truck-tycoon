@@ -1,0 +1,17 @@
+[
+  { "id": "firstManager", "emoji": "👵", "stat": "managers", "target": 1, "reward": 2 },
+  { "id": "managers3", "emoji": "👥", "stat": "managers", "target": 3, "reward": 3 },
+  { "id": "managers8", "emoji": "🏅", "stat": "managers", "target": 8, "reward": 10 },
+  { "id": "earn1m", "emoji": "💰", "stat": "lifetimeEarned", "target": 1000000, "reward": 2 },
+  { "id": "earn1b", "emoji": "💎", "stat": "lifetimeEarned", "target": 1000000000, "reward": 5 },
+  { "id": "earn1aa", "emoji": "👑", "stat": "lifetimeEarned", "target": 1000000000000, "reward": 10 },
+  { "id": "bistro", "emoji": "🏪", "stat": "stage", "target": 2, "reward": 5 },
+  { "id": "restaurant", "emoji": "🏛️", "stat": "stage", "target": 3, "reward": 10 },
+  { "id": "level100", "emoji": "⚡", "stat": "maxLevel", "target": 100, "reward": 5 },
+  { "id": "rush1", "emoji": "🔥", "stat": "rushes", "target": 1, "reward": 2 },
+  { "id": "orders100", "emoji": "🛎️", "stat": "rushOrders", "target": 100, "reward": 5 },
+  { "id": "special1", "emoji": "📋", "stat": "specialOrders", "target": 1, "reward": 3 },
+  { "id": "special10", "emoji": "🎂", "stat": "specialOrders", "target": 10, "reward": 10 },
+  { "id": "missions10", "emoji": "🎯", "stat": "missionsDone", "target": 10, "reward": 5 },
+  { "id": "franchise1", "emoji": "🏢", "stat": "franchises", "target": 1, "reward": 15 }
+]

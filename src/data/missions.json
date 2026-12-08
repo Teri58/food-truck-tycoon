@@ -1,0 +1,8 @@
+[
+  { "kind": "level", "weight": 4, "reward": 2 },
+  { "kind": "buyStation", "weight": 3, "reward": 2 },
+  { "kind": "hire", "weight": 3, "reward": 2 },
+  { "kind": "earn", "weight": 2, "reward": 1, "incomeSec": 180 },
+  { "kind": "rushOrders", "weight": 1, "reward": 2, "target": 10 },
+  { "kind": "special", "weight": 1, "reward": 3, "target": 1 }
+]

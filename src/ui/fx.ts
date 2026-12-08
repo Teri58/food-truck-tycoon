@@ -1,7 +1,7 @@
 // Oprawa interfejsu: wyskakujące kwoty, komunikaty, „podskoki”, dźwięki i wibracje.
 // Działa bezpośrednio na DOM (poza Preactem), żeby nie spowalniać renderowania listy.
 import { getManagerForStation, getStageDef, getStationDef } from '../core';
-import { fmt, managerName, stageName, stationName, t } from '../i18n';
+import { fmt, managerName, stageName, stationName, t, tk } from '../i18n';
 import { audio } from '../services/audio';
 import { haptics } from '../services/haptics';
 import type { EventBus, GameEvent } from './events';
@@ -28,11 +28,14 @@ export function startFx(bus: EventBus, layer: HTMLElement): () => void {
 
   function popup(id: string, amount: number) {
     const icon = stationEl(id, '.station-icon');
-    if (!icon) return;
-    const r = icon.getBoundingClientRect();
+    if (icon) popupAt(icon, `+${fmt(amount)}`);
+  }
+
+  function popupAt(target: Element, text: string, extraClass = '') {
+    const r = target.getBoundingClientRect();
     const el = document.createElement('div');
-    el.className = 'fx-popup';
-    el.textContent = `+${fmt(amount)}`;
+    el.className = `fx-popup ${extraClass}`;
+    el.textContent = text;
     el.style.left = `${r.left + r.width / 2 + (Math.random() * 20 - 10)}px`;
     el.style.top = `${r.top + 4}px`;
     layer.appendChild(el);
@@ -104,6 +107,62 @@ export function startFx(bus: EventBus, layer: HTMLElement): () => void {
       }
       case 'denied':
         audio.play('denied');
+        break;
+      case 'rushAvailable':
+        audio.play('milestone');
+        haptics.vibrate('medium');
+        break;
+      case 'rushStarted':
+        audio.play('stage');
+        haptics.vibrate('medium');
+        break;
+      case 'rushOrder': {
+        const btn = document.querySelector(`[data-order-id="${e.orderId}"]`);
+        if (btn) popupAt(btn, `+${fmt(e.amount)}`, 'big');
+        audio.play('coinBig');
+        haptics.vibrate('light');
+        restartAnim(document.querySelector('[data-testid="cash"]'), 'bump');
+        break;
+      }
+      case 'rushEnded':
+        if (e.served > 0) toast(`🔥 ${t('rush.ended', { count: e.served, amount: fmt(e.earned) })}`, 'big');
+        break;
+      case 'rushMissed':
+        toast(t('rush.missed'));
+        break;
+      case 'orderOffered':
+        audio.play('hire');
+        toast(t('order.offered'));
+        break;
+      case 'orderCompleted':
+        audio.play('milestone');
+        haptics.vibrate('success');
+        toast(t('order.completed'));
+        break;
+      case 'orderFailed':
+        audio.play('denied');
+        toast(t('order.failed'));
+        break;
+      case 'stars':
+        audio.play('coinBig');
+        haptics.vibrate('medium');
+        toast(t('fx.stars', { stars: e.amount }));
+        restartAnim(document.querySelector('[data-testid="stars"]'), 'pop');
+        break;
+      case 'upgrade':
+        audio.play('milestone');
+        haptics.vibrate('medium');
+        toast(`⭐ ${t('fx.upgrade', { name: tk(`upgrade.${e.id}.name`) })}`);
+        break;
+      case 'dailyDish':
+        toast(t('ui.dailyDishBanner', { station: stationName(e.station) }));
+        break;
+      case 'franchise':
+        audio.play('stage');
+        haptics.vibrate('success');
+        toast(t('franchise.done', { rep: fmt(e.gain) }), 'big');
+        break;
+      default:
         break;
     }
   }

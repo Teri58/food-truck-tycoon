@@ -1,5 +1,5 @@
-import { CONFIG } from './data';
 import { tick } from './tick';
+import { offlineCapSec } from './upgrades';
 import type { GameState } from './state';
 
 export interface OfflineResult {
@@ -14,7 +14,7 @@ export interface OfflineResult {
  * Nalicza czas, który minął od ostatniej wizyty (tą samą funkcją tick).
  * Cofnięcie zegara nic nie daje: liczymy tylko czas po największym znanym czasie.
  */
-export function applyElapsedTime(state: GameState, nowMs: number, capSec = CONFIG.offlineCapSec): OfflineResult {
+export function applyElapsedTime(state: GameState, nowMs: number, capSec = offlineCapSec(state)): OfflineResult {
   const awaySeconds = Math.max(0, (nowMs - state.lastSeenMs) / 1000);
   state.lastSeenMs = Math.max(state.lastSeenMs, nowMs);
   const seconds = Math.min(awaySeconds, capSec);

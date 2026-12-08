@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MANAGERS, STAGES, STATIONS } from '../src/core';
+import { ACHIEVEMENTS, CONFIG, MANAGERS, MISSION_TEMPLATES, STAGES, STATIONS, UPGRADES } from '../src/core';
 import pl from '../src/i18n/pl.json';
 import en from '../src/i18n/en.json';
 
@@ -19,6 +19,10 @@ describe('dane gry', () => {
       ...STATIONS.map((s) => `station.${s.id}`),
       ...MANAGERS.flatMap((m) => [`manager.${m.id}.name`, `manager.${m.id}.bio`]),
       ...STAGES.map((s) => `stage.${s.id}`),
+      ...UPGRADES.flatMap((u) => [`upgrade.${u.id}.name`, `upgrade.${u.id}.desc`]),
+      ...ACHIEVEMENTS.map((a) => `achievement.${a.id}`),
+      ...MISSION_TEMPLATES.map((m) => `missions.${m.kind}`),
+      ...CONFIG.specialOrder.events.map((e) => `order.${e}`),
     ];
     for (const k of keys) {
       expect(Object.keys(pl), `pl: ${k}`).toContain(k);

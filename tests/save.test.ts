@@ -78,3 +78,18 @@ describe('migracje zapisu', () => {
     expect(getStation(loaded, 'sushi').level).toBe(0);
   });
 });
+
+describe('migracja v2 -> v3', () => {
+  it('zapis z Etapu 2 dostaje gwiazdki, misje itd., postęp zostaje', () => {
+    const v2 = JSON.stringify({ version: 2, state: { cash: 5, totalEarned: 777, stage: 2, stations: [{ id: 'burgery', level: 4, hasManager: true }] } });
+    const s = deserialize(v2, 0)!;
+    expect(s.stage).toBe(2);
+    expect(getStation(s, 'burgery').level).toBe(4);
+    expect(s.stars).toBe(0);
+    expect(s.reputation).toBe(0);
+    expect(s.stats.lifetimeEarned).toBe(777);
+    expect(s.stats.rushOrders).toBe(0);
+    expect(s.missions).toEqual([]);
+    expect(s.rush.availableUntil).toBeNull();
+  });
+});

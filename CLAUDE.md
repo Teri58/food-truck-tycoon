@@ -25,8 +25,9 @@ Pełna specyfikacja: docs/GDD.md. W razie sprzeczności wygrywa GDD.
 - src/main.tsx – start: Phaser (#game) pod spodem, Preact (#ui) na wierzchu
 - src/core/ – logika gry (czysty TS); src/scene/ – sceny Phasera; src/ui/ – Preact, theme.ts, style.css
 - src/i18n/ – pl.json, en.json, t(), fmt() (liczby: tys./mln/mld/aa), fmtTime()
-- src/data/ – stations.json, managers.json, stages.json, config.json (kamienie milowe, limit offline)
-- src/ui/screens/ – ekrany Lokal i Menedżerowie, okna; src/services/ – zapis, później reklamy, zakupy, analityka
+- src/data/ – stations.json, managers.json, stages.json, upgrades.json, missions.json (szablony), achievements.json, config.json (kamienie milowe, offline, godzina szczytu, zamówienia, danie dnia, franczyza)
+- src/core/ – rush.ts, orders.ts, dailyDish.ts, missions.ts, achievements.ts, upgrades.ts, franchise.ts, multipliers.ts, random.ts (losowanie zapisane w stanie)
+- src/ui/screens/ – Lokal, Kadra (menedżerowie), Misje (+osiągnięcia), Ulepszenia, Franczyza, RushLayer, OrderCard, okna
 - src/ui/controller.ts – pętla klatek, autozapis co 10 s, czas offline, zdarzenia (src/ui/events.ts)
 - src/ui/fx.ts – wyskakujące kwoty, komunikaty, dźwięki, wibracje; scena reaguje na te same zdarzenia
 - src/services/ – storage.ts (zapis), audio.ts (dźwięki z kodu), haptics.ts (wibracje), settings.ts
@@ -36,7 +37,8 @@ Pełna specyfikacja: docs/GDD.md. W razie sprzeczności wygrywa GDD.
 
 ## Postęp
 - Etap 0, Etap 1: zaakceptowane.
-- Etap 2: działa, ale właściciel uznał grę za mało satysfakcjonującą (brak reakcji, nudne czekanie, brak celu, wygląd).
-- Aktualny etap: 2.5 „soczystość” (animacje, dźwięki, wibracje, klienci) – czeka na akceptację. Potem Etap 3 (cele i czekanie).
-- Odstępstwa od GDD czekające na decyzję właściciela: progi etapów 100 mln / 10 mld zamiast 1 mln / 1 mld (patrz docs/CHANGELOG.md).
+- Etap 2 i 2.5 („soczystość”): zaakceptowane (właściciel poprosił o Etap 3).
+- Aktualny etap: 3 (czeka na akceptację właściciela).
+- Odstępstwa od GDD czekające na decyzję właściciela (patrz docs/CHANGELOG.md): progi etapów 250 mln / 10 mld zamiast 1 mln / 1 mld; franczyza od 500 mld, reputacja ⌊√(Z / 5·10^7)⌋ zamiast ⌊√(Z / 10^6)⌋.
+- Symulator sprawdza wszystkie 4 cele balansu z GDD dla 5 różnych dni (danie dnia zmienia tempo).
 - Po zakończeniu etapu zaktualizuj tę sekcję i dopisz krótkie podsumowanie do docs/CHANGELOG.md.

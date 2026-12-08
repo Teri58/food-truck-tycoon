@@ -136,7 +136,7 @@ describe('etapy biznesu', () => {
     s.cash = 1e12;
     expect(buyLevels(s, 'burgery', 1)).toBe(0);
     expect(canExpand(s)).toBe(false);
-    s.totalEarned = 1e8;
+    s.totalEarned = 2.5e8;
     expect(expandBusiness(s)).toBe(true);
     expect(s.stage).toBe(2);
     expect(buyLevels(s, 'burgery', 1)).toBe(1);
@@ -146,7 +146,7 @@ describe('etapy biznesu', () => {
   it('nie da się otworzyć restauracji bez wartości firmy, ani przejść dalej niż etap 3', async () => {
     const { expandBusiness } = await import('../src/core');
     const s = createState(0);
-    s.totalEarned = 1e8;
+    s.totalEarned = 2.5e8;
     expandBusiness(s);
     expect(expandBusiness(s)).toBe(false);
     s.totalEarned = 1e20;

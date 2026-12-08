@@ -1,5 +1,19 @@
 # Dziennik zmian
 
+## Etap 3 – Pętla aktywna i prestiż (2026-12-08)
+- **Godzina szczytu:** co ok. 10 min (±2 min) przycisk „🔥 Godzina szczytu!” czeka 60 s. Po starcie przez 30 s pojawiają się zamówienia do stukania, każde warte 3 s przychodu × 3. Nieużyta przepada bez kary.
+- **Zamówienia specjalne:** co 15 min oferta (np. „Catering na wesele: 110 🥖 i 18 🍋 w 5 min”), ilości dobierane do tempa stanowisk. Nagroda: gwiazdki.
+- **Danie dnia:** raz dziennie (data z telefonu) jedno stanowisko z otwartego etapu zarabia x2.
+- **Misje:** zawsze 3 aktywne, losowane z szablonów (ulepsz, kup, zatrudnij, zarób, obsłuż zamówienia, zamówienie specjalne). Nagroda: gwiazdki.
+- **Osiągnięcia:** 15 jednorazowych nagród w gwiazdkach.
+- **Ulepszenia globalne za gwiazdki:** Lepsze składniki (+10% zarobków/poz.), Dłuższa zmiana (offline +1 h, do 8 h), Szybka obsługa (zamówienia w szczycie +50%), Duzi klienci (+1 ⭐ za zamówienie).
+- **Franczyza:** od wartości firmy 500 mld. Traci się gotówkę, poziomy i lokal; zostają reputacja (+2% zarobków za punkt), menedżerowie, gwiazdki, ulepszenia, misje, osiągnięcia. Gra poleca sprzedaż, gdy zarobki wzrosną co najmniej 3×.
+- 5 zakładek na dole (Lokal, Kadra, Misje, Ulepszenia, Franczyza) z kropką, gdy coś czeka na odebranie.
+- Zapis w wersji 3 z migracją (postęp zostaje).
+- **Symulator:** wirtualny gracz korzysta ze wszystkich funkcji; nowy model „typowego gracza” (8 sesji po 5 min dziennie, przerwy 2 h, noc 8 h). Każdy cel liczony dla 5 różnych dni.
+- **Wyniki:** pierwszy menedżer 56–71 s ✅; bistro 45–68 min ✅; pierwsza franczyza 1 d 9 h – 1 d 21 h ✅; powrót po franczyzie 2,1–6,1× szybszy ✅.
+- **Strojenie względem GDD (do akceptacji):** bistro 250 mln (było 100 mln – nowe bonusy przyspieszyły grę); franczyza od 500 mld; reputacja ⌊√(Z / 5·10^7)⌋ zamiast ⌊√(Z / 10^6)⌋ – przy wzorze z GDD pierwsza franczyza dawała x21 zarobków i gra „wybuchała”.
+
 ## Etap 2.5 – Soczystość (2026-12-08)
 Na prośbę właściciela (gra „mało satysfakcjonująca”) część oprawy z Etapu 4 zrobiona wcześniej.
 - Wyskakujące kwoty „+X” nad stanowiskami, monety lecące z lokalu do licznika, podskok licznika gotówki.

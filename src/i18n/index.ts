@@ -65,3 +65,8 @@ export function fmt(value: number): string {
 export function fmtTime(sec: number): string {
   return formatDuration(sec, t('num.decimal'));
 }
+
+/** Dowolny klucz złożony z części (np. order.wedding, upgrade.ingredients.name) */
+export function tk(key: string, params: Record<string, string | number> = {}): string {
+  return t(key as TextKey, params);
+}

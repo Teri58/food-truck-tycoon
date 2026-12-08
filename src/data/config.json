@@ -2,5 +2,30 @@
   "startCash": 25,
   "offlineCapSec": 7200,
   "autosaveSec": 10,
-  "milestones": [25, 50, 100, 200, 300, 400]
+  "milestones": [25, 50, 100, 200, 300, 400],
+  "rush": {
+    "firstAtSec": 180,
+    "intervalSec": 600,
+    "jitterSec": 120,
+    "availableSec": 60,
+    "durationSec": 30,
+    "ordersPerSec": 1.5,
+    "maxPending": 5,
+    "orderIncomeSec": 1,
+    "multiplier": 3
+  },
+  "specialOrder": {
+    "firstAtSec": 420,
+    "intervalSec": 900,
+    "offerSec": 180,
+    "durationSec": 300,
+    "fillMin": 0.35,
+    "fillMax": 0.6,
+    "manualFill": 0.3,
+    "rewardStars": 3,
+    "events": ["wedding", "birthday", "office", "festival", "match"]
+  },
+  "dailyDish": { "multiplier": 2 },
+  "franchise": { "minValue": 500000000000, "divisor": 50000000, "bonusPerPoint": 0.02, "recommendedBoost": 3 },
+  "missions": { "active": 3 }
 }

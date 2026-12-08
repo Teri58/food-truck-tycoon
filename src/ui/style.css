@@ -26,13 +26,15 @@ html, body {
 
 .screen { display: flex; flex-direction: column; height: 100%; }
 .screen > * { pointer-events: auto; }
-.screen > .scene-space { pointer-events: none; flex: 0 0 26%; }
+.screen > .scene-space { pointer-events: none; flex: 0 0 24%; position: relative; }
+.scene-space > * { pointer-events: auto; }
 
 .top-bar {
-  display: flex; align-items: baseline; justify-content: space-between;
-  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 6px;
   background: rgba(0, 0, 0, 0.35);
 }
+.top-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.top-row.small { font-size: 14px; font-weight: 700; color: var(--accent); justify-content: flex-start; gap: 16px; margin-top: 2px; }
 .cash { font-size: 26px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 .income { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 
@@ -132,6 +134,7 @@ html, body {
   85% { opacity: 1; }
   100% { opacity: 0; transform: translate(-50%, -10px); }
 }
+.fx-popup.big { font-size: 24px; color: #fff; }
 .bump { animation: bump 0.15s ease-out; }
 @keyframes bump { 50% { transform: scale(1.06); } }
 .pop { animation: pop 0.25s ease-out; }
@@ -141,6 +144,7 @@ html, body {
 .flash { animation: flash 0.8s ease-out; }
 @keyframes flash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 4px var(--accent), 0 0 24px var(--accent); } }
 .cash { display: inline-block; transform-origin: left center; }
+[data-testid="stars"] { display: inline-block; }
 .btn.manager { min-height: 32px; padding: 0 8px; font-size: 12px; align-self: flex-start; background: var(--surface-2); }
 
 .stage-card .stage-title { font-weight: 800; margin-bottom: 6px; }
@@ -159,11 +163,15 @@ html, body {
 .badge { display: inline-block; font-size: 13px; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); }
 .badge.ok { color: var(--success); }
 
-.tabs { display: flex; gap: 6px; padding: 6px 10px; background: var(--surface); }
+.tabs { display: flex; gap: 4px; padding: 6px 6px; background: var(--surface); }
 .tab {
-  flex: 1; min-height: 52px; border: 0; border-radius: 12px; background: var(--bg);
-  color: var(--muted); font-size: 15px; font-weight: 700; cursor: pointer;
+  position: relative; flex: 1; min-height: 54px; min-width: 0; border: 0; border-radius: 12px; background: var(--bg);
+  color: var(--muted); font-weight: 700; cursor: pointer; padding: 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
 }
+.tab-icon { font-size: 20px; }
+.tab-label { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.dot { position: absolute; top: 5px; right: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
 .tab.active { background: var(--primary); color: var(--text); }
 
 .ui-bar {
@@ -188,3 +196,53 @@ html, body {
 .modal .muted { color: var(--muted); font-size: 14px; }
 .modal .row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
 .big-money { font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0; }
+
+/* --- Etap 3: misje, ulepszenia, franczyza, godzina szczytu, zamówienia --- */
+.section-title { margin: 10px 4px 2px; font-size: 16px; }
+.mission-text { font-weight: 700; margin-bottom: 6px; }
+.mission-row { display: flex; gap: 8px; align-items: center; }
+.mission-row .progress { flex: 1; }
+.card.ready { box-shadow: 0 0 0 2px var(--accent); }
+.achievement { display: flex; align-items: center; gap: 10px; }
+.achievement.claimed { opacity: 0.55; }
+.achievement-icon { font-size: 28px; width: 40px; text-align: center; }
+.achievement-body { flex: 1; min-width: 0; }
+.upgrade { display: flex; gap: 10px; align-items: center; }
+.btn.buy.star { flex-basis: 80px; }
+.franchise h3 { margin: 4px 0 8px; }
+.franchise p { margin: 6px 0; font-size: 14px; }
+.franchise .big-line { font-size: 18px; font-weight: 800; color: var(--accent); }
+.franchise .good { color: var(--success); font-weight: 700; }
+.dish-banner { background: #3b2f12; border: 1px solid #c9962b; color: var(--accent); border-radius: 12px; padding: 8px 10px; font-size: 13px; font-weight: 700; }
+.dish-badge { margin-left: 6px; font-size: 12px; color: var(--accent); }
+.order { border: 2px dashed var(--accent); display: flex; flex-direction: column; gap: 6px; }
+.order.done { border-style: solid; box-shadow: 0 0 0 2px var(--accent); }
+.order-head { display: flex; justify-content: space-between; align-items: baseline; }
+.order-event { font-size: 15px; }
+.order-items { display: flex; flex-direction: column; gap: 4px; }
+.order-item { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.order-item .progress { flex: 1; }
+.order-emoji { font-size: 24px; }
+.order .row { display: flex; gap: 8px; }
+.order .row .btn { flex: 1; }
+.rush-start {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+  width: 92%; min-height: 56px; border: 0; border-radius: 16px;
+  background: linear-gradient(90deg, #ff6b35, #ef476f); color: #fff; font-size: 16px; font-weight: 900;
+  box-shadow: 0 6px 20px rgba(239, 71, 111, 0.5); animation: rushPulse 0.8s ease-in-out infinite; cursor: pointer;
+}
+.rush-timer { opacity: 0.85; font-size: 13px; margin-left: 6px; }
+@keyframes rushPulse { 50% { transform: translateX(-50%) scale(1.04); } }
+.rush-layer { position: absolute; inset: 0; }
+.rush-bar {
+  position: absolute; left: 4%; right: 4%; top: 4px; height: 28px; border-radius: 14px; overflow: hidden;
+  background: rgba(0, 0, 0, 0.6); font-weight: 900; font-size: 14px; text-align: center; line-height: 28px;
+}
+.rush-bar-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ff6b35, #ef476f); }
+.rush-bar span { position: relative; }
+.rush-order {
+  position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+  border: 3px solid #fff; background: var(--primary); font-size: 30px; cursor: pointer; padding: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); animation: orderIn 0.25s ease-out;
+}
+@keyframes orderIn { from { transform: scale(0); } }

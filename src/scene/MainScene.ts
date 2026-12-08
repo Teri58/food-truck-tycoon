@@ -52,6 +52,7 @@ export class MainScene extends Phaser.Scene {
   private lastServe = 0;
   private spawnTimer = 0;
   private busy = 0; // jak bardzo „ruchliwy” jest lokal (rośnie z zarobkami)
+  private lastStation = 'zapiekanki'; // ostatnio zarabiające stanowisko (jedzenie dla klientów)
 
   constructor() {
     super('Main');
@@ -273,6 +274,7 @@ export class MainScene extends Phaser.Scene {
     const now = this.time.now;
     switch (e.type) {
       case 'earn':
+        this.lastStation = e.station;
         this.busy = Math.min(1, this.busy + 0.08);
         if (now - this.lastServe > 350 && this.serve(e.station)) this.lastServe = now;
         if (now - this.lastCoin > 140) {
@@ -291,6 +293,19 @@ export class MainScene extends Phaser.Scene {
       case 'milestone':
         this.squash();
         this.coins(8);
+        break;
+      case 'rushStarted':
+        // Tłum klientów przy lokalu
+        this.busy = 1;
+        for (let i = 0; i < MAX_QUEUE; i++) this.time.delayedCall(i * 150, () => this.spawnCustomer());
+        break;
+      case 'rushOrder':
+        this.serve(this.lastStation);
+        this.coins(4);
+        this.spawnCustomer();
+        break;
+      case 'franchise':
+        this.confetti();
         break;
       default:
         break;
