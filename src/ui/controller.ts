@@ -1,9 +1,10 @@
 // Łączy czystą logikę (src/core) z przeglądarką: pętla klatek, autozapis, czas offline.
 import {
-  applyElapsedTime, buyLevels, expandBusiness, CONFIG, createState, deserialize, hireManager, markSeen,
+  applyElapsedTime, buyLevels, expandBusiness, getStation, milestonesReached, CONFIG, createState, deserialize, hireManager, markSeen,
   serialize, tapStation, tick, type BuyMode, type GameState, type OfflineResult,
 } from '../core';
 import type { SaveStorage } from '../services/storage';
+import { EventBus } from './events';
 
 /** Przerwa dłuższa niż tyle sekund (np. karta w tle) liczy się jak czas offline. */
 const OFFLINE_GAP_SEC = 5;
@@ -14,6 +15,9 @@ export class GameController {
   state: GameState;
   speed = 1;
   offline: OfflineResult | null = null;
+  /** Zdarzenia dla animacji i dźwięków */
+  readonly events = new EventBus();
+  private frameEarn = new Map<string, { amount: number; manual: boolean }>();
   private listeners = new Set<() => void>();
   private lastFrame = 0;
   private sinceSave = 0;
@@ -59,8 +63,14 @@ export class GameController {
       if ((now - this.state.lastSeenMs) / 1000 > OFFLINE_GAP_SEC) {
         this.catchUp(now);
       } else {
-        tick(this.state, dt * this.speed);
+        tick(this.state, dt * this.speed, (station, amount, manual) => {
+          const prev = this.frameEarn.get(station);
+          this.frameEarn.set(station, { amount: (prev?.amount ?? 0) + amount, manual: manual || !!prev?.manual });
+        });
         markSeen(this.state, now);
+        // Jedno zdarzenie na stanowisko na klatkę (nawet gdy cykli było wiele)
+        for (const [station, e] of this.frameEarn) this.events.emit({ type: 'earn', station, ...e });
+        this.frameEarn.clear();
       }
       this.sinceSave += dt;
       if (this.sinceSave >= CONFIG.autosaveSec) this.save();
@@ -86,22 +96,39 @@ export class GameController {
   }
 
   tap(id: string) {
-    tapStation(this.state, id);
+    if (tapStation(this.state, id)) this.events.emit({ type: 'tap', station: id });
     this.emit();
   }
 
   buy(id: string, mode: BuyMode) {
-    if (buyLevels(this.state, id, mode) > 0) this.save();
+    const st = getStation(this.state, id);
+    const before = st.level;
+    const count = buyLevels(this.state, id, mode);
+    if (count > 0) {
+      this.events.emit({ type: 'buy', station: id, count, firstLevel: before === 0 });
+      if (milestonesReached(st.level) > milestonesReached(before)) {
+        this.events.emit({ type: 'milestone', station: id, level: st.level });
+      }
+      this.save();
+    } else {
+      this.events.emit({ type: 'denied' });
+    }
     this.emit();
   }
 
   hire(id: string) {
-    if (hireManager(this.state, id)) this.save();
+    if (hireManager(this.state, id)) {
+      this.events.emit({ type: 'hire', station: id });
+      this.save();
+    }
     this.emit();
   }
 
   expand() {
-    if (expandBusiness(this.state)) this.save();
+    if (expandBusiness(this.state)) {
+      this.events.emit({ type: 'stage', stage: this.state.stage });
+      this.save();
+    }
     this.emit();
   }
 

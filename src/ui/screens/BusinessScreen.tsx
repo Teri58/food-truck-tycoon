@@ -8,6 +8,11 @@ import type { GameController } from '../controller';
 
 const BUY_MODES: BuyMode[] = [1, 10, 100, 'max'];
 
+/** Wypełnienie przycisku pokazuje, ile brakuje do zakupu */
+function affordStyle(cash: number, cost: number) {
+  return { '--p': `${Math.min(100, (cash / cost) * 100)}%` };
+}
+
 export function BusinessScreen({ ctrl }: { ctrl: GameController }) {
   const [mode, setMode] = useState<BuyMode>(1);
   const s = ctrl.state;
@@ -48,7 +53,7 @@ function StationRow({ ctrl, st, mode }: { ctrl: GameController; st: StationState
         <div class="station-body">
           <div class="station-name">{stationName(st.id)}</div>
         </div>
-        <button class="btn buy" disabled={!canBuy} onClick={() => ctrl.buy(st.id, 1)}>
+        <button class="btn buy" disabled={!canBuy} style={affordStyle(ctrl.state.cash, quote.cost)} onClick={() => ctrl.buy(st.id, 1)}>
           <span>{t('ui.buyStation')}</span>
           <strong>{fmt(quote.cost)}</strong>
         </button>
@@ -86,7 +91,7 @@ function StationRow({ ctrl, st, mode }: { ctrl: GameController; st: StationState
           <span class="milestone">⚡ {next ? t('ui.nextMilestone', { level: next }) : t('ui.allMilestones')}</span>
         </div>
       </div>
-      <button class="btn buy" disabled={!canBuy} onClick={() => ctrl.buy(st.id, mode)}>
+      <button class="btn buy" disabled={!canBuy} style={affordStyle(ctrl.state.cash, quote.cost)} onClick={() => ctrl.buy(st.id, mode)}>
         <span>{t('ui.buy', { count: quote.count })}</span>
         <strong>{fmt(quote.cost)}</strong>
       </button>

@@ -98,6 +98,49 @@ html, body {
   background: var(--accent); color: #2b2d42; font-size: 12px;
 }
 .btn.buy strong { font-size: 14px; }
+.btn.buy:disabled {
+  opacity: 1; color: var(--muted);
+  background: linear-gradient(to top, rgba(255, 209, 102, 0.35) var(--p, 0%), #2f3147 var(--p, 0%));
+}
+
+/* --- Oprawa: animacje --- */
+#fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+.fx-popup {
+  position: absolute; transform: translateX(-50%);
+  color: var(--accent); font-weight: 900; font-size: 18px;
+  text-shadow: 0 2px 0 #000, 0 0 6px rgba(0, 0, 0, 0.6);
+  animation: popup 0.9s ease-out forwards; white-space: nowrap;
+}
+@keyframes popup {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); }
+  15% { opacity: 1; transform: translate(-50%, -6px) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -48px) scale(1); }
+}
+.fx-toast {
+  position: absolute; left: 50%; top: calc(64px + env(safe-area-inset-top));
+  transform: translateX(-50%); max-width: 90vw;
+  background: var(--surface); border: 2px solid var(--accent); border-radius: 14px;
+  padding: 10px 16px; font-weight: 800; font-size: 16px; text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  animation: toast 1.9s ease-out forwards;
+}
+.fx-toast.big { font-size: 22px; padding: 14px 22px; background: var(--primary); animation-duration: 2.6s; }
+@keyframes toast {
+  0% { opacity: 0; transform: translate(-50%, -20px) scale(0.8); }
+  10% { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+  15% { transform: translate(-50%, 0) scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -10px); }
+}
+.bump { animation: bump 0.15s ease-out; }
+@keyframes bump { 50% { transform: scale(1.06); } }
+.pop { animation: pop 0.25s ease-out; }
+@keyframes pop { 40% { transform: scale(1.18); } }
+.squish { animation: squish 0.2s ease-out; }
+@keyframes squish { 40% { transform: scale(0.85); } }
+.flash { animation: flash 0.8s ease-out; }
+@keyframes flash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 4px var(--accent), 0 0 24px var(--accent); } }
+.cash { display: inline-block; transform-origin: left center; }
 .btn.manager { min-height: 32px; padding: 0 8px; font-size: 12px; align-self: flex-start; background: var(--surface-2); }
 
 .stage-card .stage-title { font-weight: 800; margin-bottom: 6px; }
@@ -130,6 +173,7 @@ html, body {
 }
 .ui-version { color: var(--muted); font-size: 13px; padding: 8px 0; }
 .ui-lang { display: flex; gap: 6px; }
+.btn.icon { min-width: 40px; padding: 0 8px; font-size: 18px; }
 
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);

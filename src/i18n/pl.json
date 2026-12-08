@@ -67,5 +67,11 @@
   "dev.speed": "Prędkość czasu",
   "dev.reset": "Usuń zapis i zacznij od nowa",
   "dev.resetConfirm": "Na pewno usunąć cały postęp?",
-  "dev.close": "Zamknij"
+  "dev.close": "Zamknij",
+  "fx.newStation": "Nowe stanowisko: {station}!",
+  "fx.milestone": "{station}: 2× szybciej!",
+  "fx.hired": "{name} zaczyna pracę!",
+  "fx.stageOpened": "Otwarto: {stage}!",
+  "settings.sound": "Dźwięk",
+  "settings.vibration": "Wibracje"
 }

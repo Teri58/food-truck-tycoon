@@ -5,6 +5,14 @@ import type { GameController } from './controller';
 import { BusinessScreen } from './screens/BusinessScreen';
 import { ManagersScreen } from './screens/ManagersScreen';
 import { DevMenu, OfflineDialog } from './screens/Dialogs';
+import { loadSettings, saveSettings, type Settings } from '../services/settings';
+import { audio } from '../services/audio';
+import { haptics } from '../services/haptics';
+
+function applySettings(s: Settings) {
+  audio.enabled = s.sound;
+  haptics.enabled = s.vibration;
+}
 
 const LANGS: Lang[] = ['pl', 'en'];
 type Tab = 'business' | 'managers';
@@ -21,6 +29,17 @@ export function App({ ctrl }: { ctrl: GameController }) {
   const [tab, setTab] = useState<Tab>('business');
   const [devOpen, setDevOpen] = useState(() => new URLSearchParams(location.search).has('dev'));
   const [versionTaps, setVersionTaps] = useState(0);
+  const [settings, setSettings] = useState<Settings>(() => {
+    const loaded = loadSettings();
+    applySettings(loaded);
+    return loaded;
+  });
+  const toggle = (key: keyof Settings) => {
+    const next = { ...settings, [key]: !settings[key] };
+    applySettings(next);
+    saveSettings(next);
+    setSettings(next);
+  };
   const s = ctrl.state;
   const income = s.stations.reduce((sum, st) => sum + revenuePerSec(getStationDef(st.id), st.level), 0);
 
@@ -57,6 +76,12 @@ export function App({ ctrl }: { ctrl: GameController }) {
           {t('ui.stage', { stage: CURRENT_STAGE, version: GAME_VERSION })}
         </span>
         <div class="ui-lang">
+          <button class="btn small icon" aria-label={t('settings.sound')} onClick={() => toggle('sound')}>
+            {settings.sound ? '🔊' : '🔇'}
+          </button>
+          <button class="btn small icon" aria-label={t('settings.vibration')} onClick={() => toggle('vibration')}>
+            {settings.vibration ? '📳' : '📴'}
+          </button>
           {LANGS.map((l) => (
             <button key={l} class={`btn small ${l === getLang() ? 'active' : ''}`} onClick={() => setLang(l)}>
               {l.toUpperCase()}

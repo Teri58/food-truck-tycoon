@@ -6,6 +6,7 @@ import { GameController } from './ui/controller';
 import { detectLang, setLang } from './i18n';
 import { localSaveStorage } from './services/storage';
 import { theme } from './ui/theme';
+import { startFx } from './ui/fx';
 
 setLang(detectLang(navigator.language));
 
@@ -21,7 +22,10 @@ const game = new Phaser.Game({
 const ctrl = await GameController.start(localSaveStorage);
 render(<App ctrl={ctrl} />, document.getElementById('ui')!);
 
-// Scena pokazuje lokal zależnie od etapu biznesu
+startFx(ctrl.events, document.getElementById('fx')!);
+
+// Scena pokazuje lokal zależnie od etapu biznesu i reaguje na zdarzenia (monety, klienci)
+game.registry.set('bus', ctrl.events);
 game.registry.set('stage', ctrl.state.stage);
 ctrl.subscribe(() => game.registry.set('stage', ctrl.state.stage));
 

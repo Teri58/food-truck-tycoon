@@ -96,3 +96,16 @@ test('droga od food trucka do restauracji (menu testowe)', async ({ page }) => {
   await expect(kenji).toContainText('Zatrudniony');
   expect(errors).toEqual([]);
 });
+
+test('oprawa: wyskakująca kwota po stuknięciu i komunikat o nowym stanowisku', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/');
+  await page.getByTestId('station-zapiekanki').locator('.station-icon').click({ force: true });
+  await expect(page.locator('.fx-popup').first()).toBeVisible();
+  await page.evaluate(() => ((window as any).__ctrl.state.cash = 100));
+  await page.getByTestId('station-lemoniada').locator('.btn.buy').click();
+  await expect(page.locator('.fx-toast')).toContainText('Nowe stanowisko: Lemoniada');
+  await page.getByRole('button', { name: 'Dźwięk' }).click();
+  await expect(page.getByRole('button', { name: 'Dźwięk' })).toHaveText('🔇');
+  expect(errors).toEqual([]);
+});

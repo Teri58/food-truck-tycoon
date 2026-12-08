@@ -9,8 +9,11 @@ const EPS = 1e-9;
  * Jedyny zegar gry: przesuwa stan o dt sekund (zmienia `state` w miejscu).
  * Tą samą funkcją liczą się zarobki offline i symulator.
  * Zwraca kwotę zarobioną w tym kroku.
+ * `onEarn` (opcjonalnie) dostaje informację, które stanowisko ile zarobiło – dla animacji i dźwięków.
  */
-export function tick(state: GameState, dt: number): number {
+export type EarnListener = (stationId: string, amount: number, manual: boolean) => void;
+
+export function tick(state: GameState, dt: number, onEarn?: EarnListener): number {
   if (!(dt > 0)) return 0;
   let earned = 0;
 
@@ -25,13 +28,17 @@ export function tick(state: GameState, dt: number): number {
       // Menedżer: cykle lecą bez przerwy, także wiele naraz przy dużym dt
       const cycles = Math.floor(st.progress / cycle + EPS);
       if (cycles > 0) {
-        earned += cycles * cycleRevenue(def, st.level);
+        const amount = cycles * cycleRevenue(def, st.level);
+        earned += amount;
+        onEarn?.(st.id, amount, false);
         st.progress = Math.max(0, st.progress - cycles * cycle);
       }
       st.running = true;
     } else if (st.progress >= cycle - EPS) {
       // Bez menedżera: jeden cykl i stop, aż gracz znowu stuknie
-      earned += cycleRevenue(def, st.level);
+      const amount = cycleRevenue(def, st.level);
+      earned += amount;
+      onEarn?.(st.id, amount, true);
       st.progress = 0;
       st.running = false;
     }

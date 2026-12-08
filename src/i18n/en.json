@@ -67,5 +67,11 @@
   "dev.speed": "Time speed",
   "dev.reset": "Delete save and start over",
   "dev.resetConfirm": "Really delete all progress?",
-  "dev.close": "Close"
+  "dev.close": "Close",
+  "fx.newStation": "New station: {station}!",
+  "fx.milestone": "{station}: 2× faster!",
+  "fx.hired": "{name} starts work!",
+  "fx.stageOpened": "Opened: {stage}!",
+  "settings.sound": "Sound",
+  "settings.vibration": "Vibration"
 }

@@ -1,5 +1,15 @@
 # Dziennik zmian
 
+## Etap 2.5 – Soczystość (2026-12-08)
+Na prośbę właściciela (gra „mało satysfakcjonująca”) część oprawy z Etapu 4 zrobiona wcześniej.
+- Wyskakujące kwoty „+X” nad stanowiskami, monety lecące z lokalu do licznika, podskok licznika gotówki.
+- Klienci w kolejce przy lokalu: przychodzą częściej, gdy zarabiasz, i odchodzą z jedzeniem ze stanowiska, które zarobiło.
+- Chodnik, ulica i chmury; konfetti i duży komunikat przy otwarciu lokalu; błysk i komunikat przy kamieniu milowym.
+- Komunikaty: nowe stanowisko, zatrudniony menedżer, kamień milowy.
+- Dźwięki generowane kodem (stuknięcie, monety, zakup, kamień milowy, menedżer, nowy lokal) i wibracje; przyciski 🔊 / 📳 na dole.
+- Przyciski zakupu wypełniają się w miarę zbierania gotówki – widać, ile brakuje.
+- Rdzeń: `tick` może zgłaszać, które stanowisko ile zarobiło (bez zmian w ekonomii; symulator bez zmian).
+
 ## Etap 2 – Pełna pętla idle (2026-12-08)
 - 8 stanowisk w 3 etapach biznesu: Food truck (Zapiekanki, Lemoniada, Frytki), Bistro (Burgery, Kawa, Lody), Restauracja (Pizza, Sushi).
 - Etapy otwiera się przyciskiem, gdy wartość firmy (suma zarobków) dojdzie do progu; scena u góry zmienia lokal i kolor tła.

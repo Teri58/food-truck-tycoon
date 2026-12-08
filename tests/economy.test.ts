@@ -155,3 +155,21 @@ describe('etapy biznesu', () => {
     expect(expandBusiness(s)).toBe(false);
   });
 });
+
+describe('zdarzenia zarobku (dla animacji)', () => {
+  it('tick podaje, które stanowisko ile zarobiło', () => {
+    const s = createState(0);
+    s.cash = 250;
+    hireManager(s, 'zapiekanki');
+    buyLevels(s, 'lemoniada', 1); // nie stać – bez zmian
+    const events: [string, number, boolean][] = [];
+    tick(s, 2.5, (id, amount, manual) => events.push([id, amount, manual]));
+    expect(events).toEqual([['zapiekanki', 2, false]]);
+    tapStation(s, 'zapiekanki'); // menedżer – stuknięcie nic nie zmienia
+    const s2 = createState(0);
+    tapStation(s2, 'zapiekanki');
+    const ev2: [string, number, boolean][] = [];
+    tick(s2, 1, (id, amount, manual) => ev2.push([id, amount, manual]));
+    expect(ev2).toEqual([['zapiekanki', 1, true]]);
+  });
+});
