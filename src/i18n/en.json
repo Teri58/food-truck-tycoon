@@ -1,0 +1,8 @@
+{
+  "app.title": "Food Truck Tycoon",
+  "boot.subtitle": "Opening soon!",
+  "boot.tap": "Tap to test the scene",
+  "boot.tapped": "It works! Taps: {count}",
+  "ui.stage": "Stage {stage} · version {version}",
+  "ui.language": "Language"
+}

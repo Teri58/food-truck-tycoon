@@ -1,0 +1,34 @@
+import pl from './pl.json';
+import en from './en.json';
+
+export type Lang = 'pl' | 'en';
+export type TextKey = keyof typeof pl;
+
+const dictionaries: Record<Lang, Record<TextKey, string>> = { pl, en };
+
+let current: Lang = 'pl';
+const listeners = new Set<(lang: Lang) => void>();
+
+export function detectLang(browserLang: string | undefined): Lang {
+  return browserLang?.toLowerCase().startsWith('pl') ? 'pl' : 'en';
+}
+
+export function getLang(): Lang {
+  return current;
+}
+
+export function setLang(lang: Lang): void {
+  current = lang;
+  listeners.forEach((fn) => fn(lang));
+}
+
+export function onLangChange(fn: (lang: Lang) => void): () => void {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+/** Zwraca tekst w aktualnym języku. {nazwa} w tekście zastępuje wartością z params. */
+export function t(key: TextKey, params: Record<string, string | number> = {}): string {
+  const text = dictionaries[current][key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (_, name: string) => String(params[name] ?? `{${name}}`));
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.env
+.env.*
+# Nigdy nie commitujemy kluczy ani plików z sekretami
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist

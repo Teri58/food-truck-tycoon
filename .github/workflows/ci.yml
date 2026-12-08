@@ -1,0 +1,24 @@
+name: Testy
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sprawdzenie typów i budowanie
+        run: npm run build
+      - name: Testy jednostkowe (Vitest)
+        run: npm test
+      - name: Przeglądarka do testów
+        run: npx playwright install --with-deps chromium
+      - name: Test w przeglądarce (Playwright)
+        run: npx playwright test --trace off
